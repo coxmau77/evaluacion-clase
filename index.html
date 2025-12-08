@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plataforma de Evaluaciones</title>
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="img/favicon_io/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="img/favicon_io/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="img/favicon_io/favicon-16x16.png"
+    />
+    <link rel="manifest" href="img/favicon_io/site.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo-container">
+          <img
+            src="img/st-brendans-college-logo.png"
+            alt="Logo del Colegio"
+            class="logo"
+          />
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#primer-cuatrimestre">1er Cuatrimestre</a></li>
+          <li><a href="#segundo-cuatrimestre">2do Cuatrimestre</a></li>
+          <li><a href="#desafios-extra">Desafíos</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema">
+          <svg
+            class="theme-icon theme-icon-sun"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg
+            class="theme-icon theme-icon-moon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero">
+        <div class="hero-content">
+          <h2>Portal de Cuestionarios</h2>
+          <p>
+            Bienvenido, alumno. Selecciona el cuestionario que el profesor haya
+            indicado para comenzar tu evaluación.
+          </p>
+        </div>
+      </section>
+
+      <section id="trabajos">
+        <h2 id="primer-cuatrimestre">Primer Cuatrimestre</h2>
+        <div id="grid-primer-cuatrimestre" class="grid-container">
+          <!-- Las tarjetas se generarán con JavaScript -->
+        </div>
+
+        <h2 id="segundo-cuatrimestre">Segundo Cuatrimestre</h2>
+        <div id="grid-segundo-cuatrimestre" class="grid-container">
+          <!-- Las tarjetas se generarán con JavaScript -->
+        </div>
+
+        <h2 id="desafios-extra">Desafíos Extra Obligatorios</h2>
+        <div id="grid-desafios" class="grid-container">
+          <!-- Las tarjetas se generarán con JavaScript -->
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Desarrollo de Clase. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
