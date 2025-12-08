@@ -135,38 +135,41 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // Función para crear el HTML de una tarjeta
-  const createCard = (trabajo) => {
-    const isClickable =
-      trabajo.estado !== "bloqueado" && trabajo.estado !== "finalizado";
-    const statusClass = trabajo.estado.toLowerCase().replace(" ", "-");
-    const clickAction = isClickable
-      ? `window.open('${trabajo.link}', '_blank')`
-      : "";
+const createCard = (trabajo) => {
+  const isClickable =
+    trabajo.estado !== "bloqueado" && trabajo.estado !== "finalizado";
+  const statusClass = trabajo.estado.toLowerCase().replace(" ", "-");
 
-    return `
-        <div class="card card-estado-${statusClass}" ${
-      isClickable ? `onclick="${clickAction}"` : ""
-    }>
-            <div class="card-image-container">
-                <img src="${trabajo.imagen}" alt="Imagen para ${
-      trabajo.titulo
-    }" class="card-image">
-            </div>
-            <div class="card-content">
-                <div class="card-header">
-                    <span class="card-title">${trabajo.titulo}</span>
-                    <span class="card-status">${trabajo.estado}</span>
-                </div>
-                <div class="card-body">
-                    <p>${trabajo.descripcion}</p>
-                </div>
-                <div class="card-footer">
-                    <!-- El link fue removido para hacer toda la card clickeable -->
-                </div>
-            </div>
-        </div>
-    `;
-  };
+  // Envolvemos la tarjeta dentro de un <a> solo si es clickeable
+  const openTag = isClickable
+    ? `<a href="${trabajo.link}" target="_blank" rel="noopener noreferrer" class="card-link-wrapper">`
+    : `<div class="card-link-wrapper">`;
+
+  const closeTag = isClickable ? `</a>` : `</div>`;
+
+  return `
+    ${openTag}
+      <div class="card card-estado-${statusClass}">
+          <div class="card-image-container">
+              <img src="${trabajo.imagen}" alt="Imagen para ${trabajo.titulo}" class="card-image">
+          </div>
+          <div class="card-content">
+              <div class="card-header">
+                  <span class="card-title">${trabajo.titulo}</span>
+                  <span class="card-status">${trabajo.estado}</span>
+              </div>
+              <div class="card-body">
+                  <p>${trabajo.descripcion}</p>
+              </div>
+              <div class="card-footer">
+                  <!-- Toda la tarjeta es clickeable si corresponde -->
+              </div>
+          </div>
+      </div>
+    ${closeTag}
+  `;
+};
+
 
   // Función para renderizar las tarjetas en un contenedor
   const renderCards = (containerId, trabajos) => {

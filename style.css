@@ -126,12 +126,15 @@ nav h1 {
 .light-mode .theme-icon-sun {
   display: none;
 }
+
 .light-mode .theme-icon-moon {
   display: block;
 }
+
 .dark-mode .theme-icon-sun {
   display: block;
 }
+
 .dark-mode .theme-icon-moon {
   display: none;
 }
@@ -152,6 +155,7 @@ main {
   font-size: 2.5rem;
   color: var(--main-clr);
 }
+
 body.dark-mode #hero h2 {
   color: rgba(var(--white-rgb), 0.95);
 }
@@ -171,6 +175,12 @@ body.dark-mode #hero h2 {
   padding-bottom: 0.5rem;
   margin-top: 3rem;
   margin-bottom: 2rem;
+}
+
+a {
+  color: var(--main-clr);
+  text-decoration: none;
+  transition: color var(--transition-speed);
 }
 
 .grid-container {
@@ -194,6 +204,7 @@ body.dark-mode #hero h2 {
   transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease,
     filter 0.3s ease;
 }
+
 body.dark-mode .card {
   background-color: rgba(var(--white-rgb), 0.03);
   border: 1px solid rgba(var(--white-rgb), 0.1);
@@ -204,41 +215,49 @@ body.dark-mode .card {
   flex-shrink: 0;
   width: 150px;
 }
+
 .card-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
+
 .card-content {
   display: flex;
   flex-direction: column;
   padding: 1rem;
   flex-grow: 1;
 }
+
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 0.5rem;
 }
+
 .card-title {
   font-size: 1.2rem;
   font-weight: bold;
   color: var(--main-clr);
 }
+
 body.dark-mode .card-title {
   color: rgba(var(--white-rgb), 0.9);
 }
+
 .card-body p {
   margin: 0;
   flex-grow: 1;
   opacity: 0.8;
 }
+
 .card-footer {
   text-align: right;
   margin-top: 1rem;
-  height: 1rem; /* Espacio reservado */
+  height: 1rem;
+  /* Espacio reservado */
 }
 
 /* --- Estilos de Estado --- */
@@ -256,16 +275,20 @@ body.dark-mode .card-title {
   box-shadow: 0 0 12px rgba(var(--main-rgb), 0.1);
   cursor: pointer;
 }
+
 body.dark-mode .card-estado-en-proceso {
   box-shadow: 0 0 12px rgba(var(--white-rgb), 0.1);
 }
+
 .card-estado-en-proceso .card-status {
   background-color: var(--secondary-clr);
 }
+
 .card-estado-en-proceso:hover {
   transform: translateY(-5px) scale(1.02);
   box-shadow: 0 8px 24px rgba(var(--main-rgb), 0.15);
 }
+
 body.dark-mode .card-estado-en-proceso:hover {
   box-shadow: 0 8px 24px rgba(var(--black-rgb), 0.25);
 }
@@ -275,9 +298,11 @@ body.dark-mode .card-estado-en-proceso:hover {
   opacity: 0.65;
   cursor: progress;
 }
+
 .card-estado-finalizado .card-status {
   background-color: var(--main-clr);
 }
+
 .card-estado-finalizado:hover {
   transform: none;
   box-shadow: none;
@@ -285,32 +310,36 @@ body.dark-mode .card-estado-en-proceso:hover {
 
 /* Estado: "Bloqueado" (Desenfocado y sin interacción) */
 .card-estado-bloqueado {
-  filter: grayscale(80%) blur(1px); /* Ligeramente menos blur para que el texto sea más legible */
+  filter: grayscale(80%) blur(1px);
+  /* Ligeramente menos blur para que el texto sea más legible */
   user-select: none;
   cursor: not-allowed;
-  opacity: 0.7; /* Más opaco para que el texto sea visible */
+  opacity: 0.7;
+  /* Más opaco para que el texto sea visible */
 }
+
 .card-estado-bloqueado .card-status {
   background-color: rgba(var(--main-rgb), 0.6);
-  color: white; /* Asegurar que el color del estado sea blanco */
+  color: white;
+  /* Asegurar que el color del estado sea blanco */
 }
+
 body.dark-mode .card-estado-bloqueado .card-status {
   background-color: rgba(var(--white-rgb), 0.4);
 }
 
 .card-estado-bloqueado .card-title,
 .card-estado-bloqueado .card-body p {
-  color: rgba(
-    var(--black-rgb),
-    0.3
-  ); /* Color más oscuro para el texto principal en light mode */
+  color: rgba(var(--black-rgb),
+      0.3);
+  /* Color más oscuro para el texto principal en light mode */
 }
+
 body.dark-mode .card-estado-bloqueado .card-title,
 body.dark-mode .card-estado-bloqueado .card-body p {
-  color: rgba(
-    var(--white-rgb),
-    0.3
-  ); /* Color más oscuro para el texto principal en dark mode */
+  color: rgba(var(--white-rgb),
+      0.3);
+  /* Color más oscuro para el texto principal en dark mode */
 }
 
 .card-estado-bloqueado:hover {
@@ -325,6 +354,7 @@ footer {
   margin-top: 3rem;
   border-top: 1px solid rgba(var(--main-rgb), 0.15);
 }
+
 body.dark-mode footer {
   border-top: 1px solid rgba(var(--white-rgb), 0.1);
 }
@@ -334,6 +364,7 @@ body.dark-mode footer {
   .card {
     flex-direction: column;
   }
+
   .card-image-container {
     width: 100%;
     height: 180px;
@@ -344,9 +375,11 @@ body.dark-mode footer {
   .grid-container {
     grid-template-columns: 1fr 1fr;
   }
-  .grid-container > .card:last-child:nth-child(odd) {
+
+  .grid-container>.card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
+
   #grid-desafios {
     grid-template-columns: 1fr;
   }
@@ -355,10 +388,14 @@ body.dark-mode footer {
 /* Ajustes para que el menú siempre visible se vea bien en móviles */
 @media (max-width: 768px) {
   nav {
-    flex-wrap: wrap; /* Permitir que los elementos se envuelvan */
-    justify-content: space-around; /* Espaciar elementos horizontalmente */
-    gap: 0.5rem; /* Reducir gap en móvil */
-    padding: 0.5rem; /* Reducir padding en móvil */
+    flex-wrap: wrap;
+    /* Permitir que los elementos se envuelvan */
+    justify-content: space-around;
+    /* Espaciar elementos horizontalmente */
+    gap: 0.5rem;
+    /* Reducir gap en móvil */
+    padding: 0.5rem;
+    /* Reducir padding en móvil */
   }
 
   nav h1 {
@@ -367,27 +404,37 @@ body.dark-mode footer {
   }
 
   .nav-menu {
-    flex-direction: row; /* Menú horizontal en móvil */
+    flex-direction: row;
+    /* Menú horizontal en móvil */
     gap: 0.5rem;
-    width: auto; /* Ancho automático para que no ocupe 100% */
-    flex-grow: 1; /* Para que ocupe el espacio restante */
-    justify-content: center; /* Centrar los ítems del menú */
-    font-size: 0.9rem; /* Texto del menú más pequeño */
+    width: auto;
+    /* Ancho automático para que no ocupe 100% */
+    flex-grow: 1;
+    /* Para que ocupe el espacio restante */
+    justify-content: center;
+    /* Centrar los ítems del menú */
+    font-size: 0.9rem;
+    /* Texto del menú más pequeño */
   }
 
   .nav-menu a {
-    padding: 0.3rem 0.5rem; /* Reducir padding de links */
-    font-size: 0.9rem; /* Texto del menú más pequeño */
+    padding: 0.3rem 0.5rem;
+    /* Reducir padding de links */
+    font-size: 0.9rem;
+    /* Texto del menú más pequeño */
   }
 
   .logo-container {
-    flex-direction: row; /* Logo y título en fila */
+    flex-direction: row;
+    /* Logo y título en fila */
     gap: 0.5rem;
-    flex-shrink: 0; /* No encoger el logo */
+    flex-shrink: 0;
+    /* No encoger el logo */
   }
 
   .theme-btn {
-    margin: 0; /* Eliminar margen automático, ahora el nav lo controla */
+    margin: 0;
+    /* Eliminar margen automático, ahora el nav lo controla */
   }
 
   /* Ajustes para el contenido principal */
