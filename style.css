@@ -1,18 +1,12 @@
-/* --- Filosofía de Color y Variables --- */
+/* --- Variables de Color --- */
 :root {
-  /* Colores Corporativos Base */
   --main-clr: #2e5428;
   --secondary-clr: #c15e1b;
-
-  /* Componentes RGB para usar con opacidad */
   --main-rgb: 46, 84, 40;
   --white-rgb: 255, 255, 255;
   --black-rgb: 0, 0, 0;
-
-  /* Fondos Base */
   --background-light: #ffffff;
   --background-dark: #173113;
-
   --transition-speed: 0.3s;
 }
 
@@ -25,11 +19,10 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   margin: 0;
-  transition: background-color var(--transition-speed),
-    color var(--transition-speed);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
 }
 
-/* --- Estilos de Tema --- */
+/* --- Tema Claro / Oscuro --- */
 body.light-mode {
   background-color: var(--background-light);
   color: var(--main-clr);
@@ -40,7 +33,7 @@ body.dark-mode {
   color: rgba(var(--white-rgb), 0.85);
 }
 
-/* --- Encabezado --- */
+/* --- Header --- */
 header {
   background-color: var(--main-clr);
   color: rgba(var(--white-rgb), 0.95);
@@ -70,12 +63,7 @@ nav {
   width: auto;
 }
 
-nav h1 {
-  margin: 0;
-  font-size: 1.5rem;
-}
-
-/* Menú de Navegación */
+/* --- Menú de Navegación --- */
 .nav-menu {
   list-style: none;
   margin: 0;
@@ -99,7 +87,7 @@ nav h1 {
   background-color: rgba(var(--white-rgb), 0.1);
 }
 
-/* Botón de Tema */
+/* --- Botón de Tema --- */
 .theme-btn {
   background-color: transparent;
   border: none;
@@ -123,21 +111,10 @@ nav h1 {
   stroke: rgba(var(--white-rgb), 0.95);
 }
 
-.light-mode .theme-icon-sun {
-  display: none;
-}
-
-.light-mode .theme-icon-moon {
-  display: block;
-}
-
-.dark-mode .theme-icon-sun {
-  display: block;
-}
-
-.dark-mode .theme-icon-moon {
-  display: none;
-}
+.light-mode .theme-icon-sun { display: none; }
+.light-mode .theme-icon-moon { display: block; }
+.dark-mode .theme-icon-sun { display: block; }
+.dark-mode .theme-icon-moon { display: none; }
 
 /* --- Contenido Principal --- */
 main {
@@ -167,7 +144,7 @@ body.dark-mode #hero h2 {
   opacity: 0.8;
 }
 
-/* Títulos de Sección */
+/* --- Títulos de Sección --- */
 #trabajos h2 {
   font-size: 2rem;
   color: var(--secondary-clr);
@@ -183,17 +160,14 @@ a {
   transition: color var(--transition-speed);
 }
 
+/* --- Grid de Tarjetas --- */
 .grid-container {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
-#grid-desafios {
-  grid-template-columns: 1fr;
-}
-
-/* --- Estilos de la Tarjeta --- */
+/* --- Tarjeta --- */
 .card {
   display: flex;
   flex-direction: row;
@@ -201,8 +175,7 @@ a {
   overflow: hidden;
   border: 1px solid rgba(var(--main-rgb), 0.2);
   background-color: var(--background-light);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease,
-    filter 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
 }
 
 body.dark-mode .card {
@@ -210,7 +183,6 @@ body.dark-mode .card {
   border: 1px solid rgba(var(--white-rgb), 0.1);
 }
 
-/* Contenido de la Tarjeta */
 .card-image-container {
   flex-shrink: 0;
   width: 150px;
@@ -253,14 +225,7 @@ body.dark-mode .card-title {
   opacity: 0.8;
 }
 
-.card-footer {
-  text-align: right;
-  margin-top: 1rem;
-  height: 1rem;
-  /* Espacio reservado */
-}
-
-/* --- Estilos de Estado --- */
+/* --- Estados de Tarjeta --- */
 .card-status {
   font-size: 0.8rem;
   font-weight: bold;
@@ -269,11 +234,11 @@ body.dark-mode .card-title {
   color: white;
 }
 
-/* Estado: "En proceso" (Resaltado) */
+/* En proceso: borde naranja, reloj de carga */
 .card-estado-en-proceso {
   border: 1px solid var(--secondary-clr);
   box-shadow: 0 0 12px rgba(var(--main-rgb), 0.1);
-  cursor: pointer;
+  cursor: wait;
 }
 
 body.dark-mode .card-estado-en-proceso {
@@ -284,44 +249,51 @@ body.dark-mode .card-estado-en-proceso {
   background-color: var(--secondary-clr);
 }
 
-.card-estado-en-proceso:hover {
+/* Activo: borde verde destacado, clickable */
+.card-estado-activo {
+  border: 1px solid var(--main-clr);
+  box-shadow: 0 0 12px rgba(var(--main-rgb), 0.1);
+  cursor: pointer;
+}
+
+body.dark-mode .card-estado-activo {
+  box-shadow: 0 0 12px rgba(var(--white-rgb), 0.1);
+}
+
+.card-estado-activo .card-status {
+  background-color: var(--main-clr);
+}
+
+.card-estado-activo:hover {
   transform: translateY(-5px) scale(1.02);
   box-shadow: 0 8px 24px rgba(var(--main-rgb), 0.15);
 }
 
-body.dark-mode .card-estado-en-proceso:hover {
+body.dark-mode .card-estado-activo:hover {
   box-shadow: 0 8px 24px rgba(var(--black-rgb), 0.25);
 }
 
-/* Estado: "Finalizado" (Menos prominente) */
+/* Finalizado: opacidad reducida, sin interacción */
 .card-estado-finalizado {
   opacity: 0.65;
-  cursor: progress;
+  cursor: default;
 }
 
 .card-estado-finalizado .card-status {
   background-color: var(--main-clr);
 }
 
-.card-estado-finalizado:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-/* Estado: "Bloqueado" (Desenfocado y sin interacción) */
+/* Bloqueado: desenfocado, sin interacción */
 .card-estado-bloqueado {
   filter: grayscale(80%) blur(1px);
-  /* Ligeramente menos blur para que el texto sea más legible */
   user-select: none;
   cursor: not-allowed;
   opacity: 0.7;
-  /* Más opaco para que el texto sea visible */
 }
 
 .card-estado-bloqueado .card-status {
   background-color: rgba(var(--main-rgb), 0.6);
   color: white;
-  /* Asegurar que el color del estado sea blanco */
 }
 
 body.dark-mode .card-estado-bloqueado .card-status {
@@ -330,24 +302,15 @@ body.dark-mode .card-estado-bloqueado .card-status {
 
 .card-estado-bloqueado .card-title,
 .card-estado-bloqueado .card-body p {
-  color: rgba(var(--black-rgb),
-      0.3);
-  /* Color más oscuro para el texto principal en light mode */
+  color: rgba(var(--black-rgb), 0.3);
 }
 
 body.dark-mode .card-estado-bloqueado .card-title,
 body.dark-mode .card-estado-bloqueado .card-body p {
-  color: rgba(var(--white-rgb),
-      0.3);
-  /* Color más oscuro para el texto principal en dark mode */
+  color: rgba(var(--white-rgb), 0.3);
 }
 
-.card-estado-bloqueado:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-/* --- Pie de Página --- */
+/* --- Footer --- */
 footer {
   text-align: center;
   padding: 2rem;
@@ -359,85 +322,39 @@ body.dark-mode footer {
   border-top: 1px solid rgba(var(--white-rgb), 0.1);
 }
 
-/* --- Media Queries --- */
-@media (max-width: 600px) {
-  .card {
-    flex-direction: column;
-  }
+/* --- Responsive --- */
 
-  .card-image-container {
-    width: 100%;
-    height: 180px;
-  }
-}
-
-@media (min-width: 992px) {
-  .grid-container {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .grid-container>.card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  #grid-desafios {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Ajustes para que el menú siempre visible se vea bien en móviles */
+/* Tablets y móviles: apilar tarjetas verticalmente */
 @media (max-width: 768px) {
   nav {
     flex-wrap: wrap;
-    /* Permitir que los elementos se envuelvan */
     justify-content: space-around;
-    /* Espaciar elementos horizontalmente */
     gap: 0.5rem;
-    /* Reducir gap en móvil */
     padding: 0.5rem;
-    /* Reducir padding en móvil */
-  }
-
-  nav h1 {
-    /* Reducir tamaño del título en móvil */
-    font-size: 1.2rem;
   }
 
   .nav-menu {
     flex-direction: row;
-    /* Menú horizontal en móvil */
     gap: 0.5rem;
     width: auto;
-    /* Ancho automático para que no ocupe 100% */
     flex-grow: 1;
-    /* Para que ocupe el espacio restante */
     justify-content: center;
-    /* Centrar los ítems del menú */
     font-size: 0.9rem;
-    /* Texto del menú más pequeño */
   }
 
   .nav-menu a {
     padding: 0.3rem 0.5rem;
-    /* Reducir padding de links */
     font-size: 0.9rem;
-    /* Texto del menú más pequeño */
   }
 
   .logo-container {
-    flex-direction: row;
-    /* Logo y título en fila */
     gap: 0.5rem;
-    flex-shrink: 0;
-    /* No encoger el logo */
   }
 
   .theme-btn {
     margin: 0;
-    /* Eliminar margen automático, ahora el nav lo controla */
   }
 
-  /* Ajustes para el contenido principal */
   main {
     padding: 1rem;
   }
@@ -454,11 +371,31 @@ body.dark-mode footer {
     font-size: 1.5rem;
   }
 
+  .card {
+    flex-direction: column;
+  }
+
+  .card-image-container {
+    width: 100%;
+    height: 180px;
+  }
+
   .card-title {
     font-size: 1.1rem;
   }
 
   .card-body p {
     font-size: 0.9rem;
+  }
+}
+
+/* Desktop: grid de 2 columnas */
+@media (min-width: 992px) {
+  .grid-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .grid-container > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
